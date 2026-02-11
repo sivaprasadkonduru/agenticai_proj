@@ -1,0 +1,43 @@
+[project]
+name = "langchain-multiagent"
+version = "0.1.0"
+description = "Multi-agent system using LangGraph and LangChain with RAG and MCP"
+readme = "README.md"
+requires-python = ">=3.10,<3.14"
+dependencies = [
+    "langchain>=0.2.0",
+    "langgraph>=0.2.0",
+    "langchain-openai>=0.1.0",
+    "langchain-community>=0.2.0",
+    "langchain-text-splitters>=0.2.0",
+    "python-dotenv>=1.0.0",
+    "tavily-python>=0.3.0",
+    "requests>=2.32.5",
+    "fastapi>=0.128.7",
+    # RAG dependencies
+    "chromadb>=0.4.0",
+    "pypdf>=4.0.0",
+    "unstructured>=0.12.0",
+    # MCP dependencies (optional)
+    # "mcp>=0.1.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "faiss-cpu>=1.7.0",  # Alternative to ChromaDB
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["agents"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "agents/",
+    "*.py",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
